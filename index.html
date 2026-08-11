@@ -9,193 +9,79 @@
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#080808;
-  --s1:#111111;
-  --s2:#181818;
-  --border:#242424;
-  --gold:#c9922a;
-  --gold2:#f0b84a;
-  --ivory:#f0ebe0;
-  --muted:#888;
-  --red:#e05050;
-  --green:#3dba78;
-  --r:8px;
+  --bg:#080808;--s1:#111;--s2:#181818;--border:#242424;
+  --gold:#c9922a;--gold2:#f0b84a;--ivory:#f0ebe0;--muted:#888;
+  --red:#e05050;--green:#3dba78;--r:8px;
 }
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ivory);font-family:'Inter',sans-serif;font-size:15px;line-height:1.6;min-height:100vh}
 
 /* ── HERO ── */
-.hero{
-  position:relative;min-height:100vh;
-  display:flex;align-items:center;justify-content:center;
-  overflow:hidden;text-align:center;
-}
-.hero-bg{
-  position:absolute;inset:0;
-  background-image:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1800&q=80');
-  background-size:cover;background-position:center 40%;
-  filter:brightness(0.28) saturate(0.7);
-}
-.hero-vignette{
-  position:absolute;inset:0;
-  background:radial-gradient(ellipse at center,transparent 30%,#080808 85%);
-}
-.hero-glow{
-  position:absolute;bottom:-120px;left:50%;transform:translateX(-50%);
-  width:700px;height:300px;
-  background:radial-gradient(ellipse,rgba(201,146,42,0.18) 0%,transparent 70%);
-  pointer-events:none;
-}
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden;text-align:center}
+.hero-bg{position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1800&q=80');background-size:cover;background-position:center 40%;filter:brightness(0.28) saturate(0.7)}
+.hero-vignette{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 30%,#080808 85%)}
+.hero-glow{position:absolute;bottom:-120px;left:50%;transform:translateX(-50%);width:700px;height:300px;background:radial-gradient(ellipse,rgba(201,146,42,0.18) 0%,transparent 70%);pointer-events:none}
 .hero-content{position:relative;z-index:2;max-width:820px;padding:40px 24px}
-.hero-eyebrow{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:4px;
-  text-transform:uppercase;color:var(--gold2);
-  border:1px solid rgba(201,146,42,0.3);padding:6px 16px;border-radius:99px;
-  margin-bottom:28px;background:rgba(201,146,42,0.06);
-}
-.hero h1{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(64px,12vw,140px);
-  line-height:0.92;letter-spacing:2px;
-  color:#fff;margin-bottom:22px;
-}
-.hero h1 span{
-  display:block;
-  background:linear-gradient(90deg,var(--gold),var(--gold2));
-  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
-}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(201,146,42,0.3);padding:6px 16px;border-radius:99px;margin-bottom:28px;background:rgba(201,146,42,0.06)}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,12vw,140px);line-height:0.92;letter-spacing:2px;color:#fff;margin-bottom:22px}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
 .hero-sub{font-size:16px;color:var(--muted);font-weight:300;max-width:460px;margin:0 auto 40px;line-height:1.7}
-.hero-cta{
-  display:inline-block;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#111;font-family:'Space Grotesk',sans-serif;font-weight:700;
-  font-size:14px;letter-spacing:1px;text-transform:uppercase;
-  padding:14px 36px;border-radius:4px;cursor:pointer;border:none;
-  text-decoration:none;transition:opacity .2s,transform .15s;
-}
-.hero-cta:hover{opacity:0.88;transform:translateY(-2px)}
-.hero-scroll{
-  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);
-  display:flex;flex-direction:column;align-items:center;gap:8px;
-  font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#444;z-index:2;
-}
+.hero-cta{display:inline-block;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;letter-spacing:1px;text-transform:uppercase;padding:14px 36px;border-radius:4px;cursor:pointer;border:none;text-decoration:none;transition:opacity .2s,transform .15s}
+.hero-cta:hover{opacity:.88;transform:translateY(-2px)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#444;z-index:2}
 .hero-scroll-line{width:1px;height:40px;background:linear-gradient(var(--gold),transparent)}
 
-/* ── SECTION WRAPPER ── */
+/* ── SECTION ── */
 .section{max-width:1160px;margin:0 auto;padding:0 24px}
-.section-ey{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:600;margin-bottom:14px}
-.section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,64px);line-height:1;color:#fff;margin-bottom:6px}
-.section-sub{font-size:14px;color:var(--muted);font-weight:300;margin-bottom:40px}
+.ey{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:600;margin-bottom:14px}
+.sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,6vw,64px);line-height:1;color:#fff;margin-bottom:6px}
+.sec-sub{font-size:14px;color:var(--muted);font-weight:300;margin-bottom:40px}
 
 /* ── CARDS ── */
-.cards-section{padding:80px 24px 0}
+.cards-wrap{padding:80px 0 0}
 .cards{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
-
-.card{
-  position:relative;height:440px;overflow:hidden;cursor:pointer;
-  background:#111;
-}
-.card-img{
-  position:absolute;inset:0;
-  background-size:cover;background-position:center;
-  filter:brightness(0.35) saturate(0.8);
-  transition:filter .5s ease,transform .6s ease;
-}
+.card{position:relative;height:440px;overflow:hidden;cursor:pointer;background:#111}
+.card-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(0.35) saturate(0.8);transition:filter .5s,transform .6s}
 .card:hover .card-img{filter:brightness(0.5) saturate(1);transform:scale(1.04)}
-.card-gradient{
-  position:absolute;inset:0;
-  background:linear-gradient(to top,rgba(8,8,8,0.98) 0%,rgba(8,8,8,0.5) 50%,transparent 100%);
-}
-.card-gradient-side{
-  position:absolute;inset:0;
-  background:linear-gradient(to right,rgba(8,8,8,0.6) 0%,transparent 60%);
-}
-.card-content{
-  position:absolute;inset:0;
-  display:flex;flex-direction:column;justify-content:flex-end;
-  padding:32px 30px;
-}
-.card-tag{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:10px;letter-spacing:3px;text-transform:uppercase;
-  color:var(--gold2);font-family:'Space Grotesk',sans-serif;font-weight:600;
-  margin-bottom:12px;
-}
-.card-tag-dot{width:5px;height:5px;border-radius:50%;background:var(--gold2);animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-.card-title{
-  font-family:'Bebas Neue',sans-serif;
-  font-size:clamp(28px,4vw,42px);
-  line-height:1;color:#fff;margin-bottom:10px;letter-spacing:1px;
-}
+.card-grad{position:absolute;inset:0;background:linear-gradient(to top,rgba(8,8,8,.98) 0%,rgba(8,8,8,.5) 50%,transparent 100%)}
+.card-grad2{position:absolute;inset:0;background:linear-gradient(to right,rgba(8,8,8,.6) 0%,transparent 60%)}
+.card-content{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:32px 30px}
+.card-tag{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold2);font-family:'Space Grotesk',sans-serif;font-weight:600;margin-bottom:12px}
+.tag-dot{width:5px;height:5px;border-radius:50%;background:var(--gold2);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.card-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,4vw,42px);line-height:1;color:#fff;margin-bottom:10px;letter-spacing:1px}
 .card-desc{font-size:13px;color:#aaa;font-weight:300;line-height:1.6;margin-bottom:18px;max-width:320px}
-.card-fee{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;
-  color:var(--gold2);
-}
-.card-fee-bar{width:28px;height:1px;background:var(--gold)}
-.card-btn{
-  display:inline-flex;align-items:center;gap:8px;margin-top:16px;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#111;font-family:'Space Grotesk',sans-serif;font-weight:700;
-  font-size:11px;letter-spacing:1.5px;text-transform:uppercase;
-  padding:10px 20px;border-radius:3px;border:none;cursor:pointer;
-  opacity:0;transform:translateY(8px);
-  transition:opacity .3s,transform .3s;
-}
-.card:hover .card-btn{opacity:1;transform:translateY(0)}
-.card.active .card-btn{opacity:1;transform:translateY(0);background:#fff;color:#111}
+.card-fee{display:inline-flex;align-items:center;gap:8px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;color:var(--gold2)}
+.fee-bar{width:28px;height:1px;background:var(--gold)}
+.card-btn{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;padding:10px 20px;border-radius:3px;border:none;cursor:pointer;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s}
+.card:hover .card-btn,.card.active .card-btn{opacity:1;transform:translateY(0)}
+.card.active .card-btn{background:#fff;color:#111}
 .card.active{outline:2px solid var(--gold);outline-offset:-2px}
-.card.active .card-img{filter:brightness(0.55) saturate(1.1)}
+.card.active .card-img{filter:brightness(.55) saturate(1.1)}
+.card-car{position:absolute;top:22px;right:24px;font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;color:rgba(255,255,255,.15);text-transform:uppercase;transition:color .3s}
+.card:hover .card-car{color:rgba(255,255,255,.35)}
 
-/* Car name watermark */
-.card-car-name{
-  position:absolute;top:22px;right:24px;
-  font-family:'Bebas Neue',sans-serif;font-size:13px;letter-spacing:4px;
-  color:rgba(255,255,255,0.15);text-transform:uppercase;
-  transition:color .3s;
-}
-.card:hover .card-car-name{color:rgba(255,255,255,0.35)}
-
-/* ── FORM SECTION ── */
-.form-section{padding:60px 24px 20px;max-width:780px;margin:0 auto;display:none}
-.form-section.show{display:block;animation:fadeUp .3s ease}
-@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-
-.form-box{
-  background:var(--s1);
-  border:1px solid var(--border);
-  border-radius:var(--r);overflow:hidden;
-}
-.form-hd{
-  position:relative;height:160px;overflow:hidden;
-}
-.form-hd-bg{
-  position:absolute;inset:0;background-size:cover;background-position:center 30%;
-  filter:brightness(0.3) saturate(0.6);
-}
-.form-hd-overlay{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,0.9),rgba(8,8,8,0.4))}
-.form-hd-content{position:absolute;inset:0;display:flex;align-items:center;padding:28px 32px;gap:16px}
-.form-hd-ico{font-size:28px}
-.form-hd-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#fff}
-.form-hd-sub{font-size:12px;color:#777;margin-top:3px}
-
+/* ── FORM ── */
+.form-wrap{max-width:780px;margin:0 auto;padding:60px 24px 20px;display:none}
+.form-wrap.show{display:block;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.form-box{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden}
+.form-hd{position:relative;height:160px;overflow:hidden}
+.fhd-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;filter:brightness(.3) saturate(.6)}
+.fhd-ov{position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,8,8,.9),rgba(8,8,8,.4))}
+.fhd-ct{position:absolute;inset:0;display:flex;align-items:center;padding:28px 32px;gap:16px}
+.fhd-ico{font-size:28px}
+.fhd-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:1px;color:#fff}
+.fhd-sub{font-size:12px;color:#666;margin-top:3px}
 .form-body{padding:32px}
 .frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
 .frow.one{grid-template-columns:1fr}
 .sh{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-family:'Space Grotesk',sans-serif;font-weight:600;margin-bottom:16px}
 .divider{height:1px;background:var(--border);margin:24px 0}
-
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#666;font-weight:600;font-family:'Space Grotesk',sans-serif}
 .field label .req{color:var(--gold);margin-left:2px}
-.field input,.field select,.field textarea{
-  background:var(--s2);border:1.5px solid var(--border);border-radius:4px;
-  color:var(--ivory);font-family:'Inter',sans-serif;font-size:14px;
-  padding:11px 14px;outline:none;transition:border-color .15s,background .15s;width:100%;
-}
+.field input,.field select,.field textarea{background:var(--s2);border:1.5px solid var(--border);border-radius:4px;color:var(--ivory);font-family:'Inter',sans-serif;font-size:14px;padding:11px 14px;outline:none;transition:border-color .15s,background .15s;width:100%}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);background:#1e1e1e}
 .field input::placeholder,.field textarea::placeholder{color:#333}
 .field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
@@ -206,71 +92,34 @@ body{background:var(--bg);color:var(--ivory);font-family:'Inter',sans-serif;font
 .field.bad input,.field.bad select,.field.bad textarea{border-color:var(--red)}
 .field.bad .err{display:block}
 
-/* Fee bar */
-.fee-bar{
-  background:linear-gradient(135deg,rgba(201,146,42,0.08),rgba(201,146,42,0.04));
-  border:1px solid rgba(201,146,42,0.2);border-radius:6px;
-  padding:16px 20px;margin-bottom:22px;
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;
-}
-.fee-bar-left .lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#666;font-family:'Space Grotesk',sans-serif}
-.fee-bar-left .note{font-size:11px;color:#444;margin-top:3px}
-.fee-bar-val{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold2);letter-spacing:1px}
+/* Fee */
+.fee-calc{background:linear-gradient(135deg,rgba(201,146,42,.08),rgba(201,146,42,.04));border:1px solid rgba(201,146,42,.2);border-radius:6px;padding:16px 20px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.fee-lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#666;font-family:'Space Grotesk',sans-serif}
+.fee-note{font-size:11px;color:#444;margin-top:3px}
+.fee-val{font-family:'Bebas Neue',sans-serif;font-size:36px;color:var(--gold2);letter-spacing:1px}
 
-.btn-pay{
-  width:100%;
-  background:linear-gradient(135deg,var(--gold),var(--gold2));
-  color:#111;border:none;border-radius:4px;
-  padding:15px;font-family:'Space Grotesk',sans-serif;
-  font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;
-  cursor:pointer;transition:opacity .15s,transform .1s;
-}
-.btn-pay:hover{opacity:0.88}
-.btn-pay:active{transform:scale(0.99)}
-.btn-pay:disabled{opacity:0.4;cursor:not-allowed}
+.btn-pay{width:100%;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#111;border:none;border-radius:4px;padding:15px;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:700;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:opacity .15s,transform .1s}
+.btn-pay:hover{opacity:.88}
+.btn-pay:active{transform:scale(.99)}
+.btn-pay:disabled{opacity:.4;cursor:not-allowed}
 .pay-note{text-align:center;font-size:11px;color:#333;margin-top:10px}
 
-/* ── SUCCESS ── */
-.success-section{max-width:580px;margin:60px auto 80px;padding:0 24px;display:none;text-align:center}
-.success-section.show{display:block;animation:fadeUp .35s ease}
-.success-box{
-  background:var(--s1);border:1px solid var(--border);
-  border-radius:var(--r);padding:56px 40px;
-}
+/* Success */
+.success-wrap{max-width:580px;margin:60px auto 80px;padding:0 24px;display:none;text-align:center}
+.success-wrap.show{display:block;animation:up .35s ease}
+.success-box{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:56px 40px}
 .s-ico{font-size:56px;margin-bottom:20px;display:block}
 .success-box h2{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:1px;color:#fff;margin-bottom:10px}
 .success-box p{font-size:14px;color:var(--muted)}
-.ref{
-  display:inline-block;margin:18px 0;
-  background:rgba(201,146,42,0.08);border:1px solid rgba(201,146,42,0.25);
-  border-radius:4px;padding:10px 26px;
-  font-family:monospace;font-size:16px;color:var(--gold2);letter-spacing:2px;
-}
-.tg-btn{
-  display:inline-flex;align-items:center;gap:9px;
-  background:#229ED9;color:#fff;border-radius:4px;
-  padding:13px 26px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;
-  text-decoration:none;transition:background .15s;margin-bottom:16px;
-}
+.sref{display:inline-block;margin:18px 0;background:rgba(201,146,42,.08);border:1px solid rgba(201,146,42,.25);border-radius:4px;padding:10px 26px;font-family:monospace;font-size:16px;color:var(--gold2);letter-spacing:2px}
+.tg-btn{display:inline-flex;align-items:center;gap:9px;background:#229ED9;color:#fff;border-radius:4px;padding:13px 26px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:14px;text-decoration:none;transition:background .15s;margin:14px 0 6px}
 .tg-btn:hover{background:#1a8bbf}
-.btn-again{
-  display:block;width:100%;background:transparent;
-  border:1px solid var(--border);color:var(--muted);
-  border-radius:4px;padding:12px;font-family:'Inter',sans-serif;font-size:14px;
-  cursor:pointer;transition:border-color .15s,color .15s;margin-top:10px;
-}
+.btn-again{display:block;width:100%;background:transparent;border:1px solid var(--border);color:var(--muted);border-radius:4px;padding:12px;font-family:'Inter',sans-serif;font-size:14px;cursor:pointer;transition:border-color .15s,color .15s;margin-top:10px}
 .btn-again:hover{border-color:var(--gold);color:var(--gold)}
 
-/* Toast */
-.toast{
-  position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);
-  background:#222;color:var(--ivory);border:1px solid var(--border);
-  padding:12px 22px;border-radius:6px;font-size:13px;
-  opacity:0;transition:opacity .25s,transform .25s;z-index:999;white-space:nowrap;
-}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(80px);background:#222;color:var(--ivory);border:1px solid var(--border);padding:12px 22px;border-radius:6px;font-size:13px;opacity:0;transition:opacity .25s,transform .25s;z-index:999;white-space:nowrap}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1px solid #111;letter-spacing:1px}
+footer{text-align:center;padding:28px;font-size:11px;color:#222;border-top:1px solid #111;letter-spacing:1px}
 
 @media(max-width:700px){
   .cards{grid-template-columns:1fr}
@@ -282,7 +131,7 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
 </head>
 <body>
 
-<!-- ── HERO ── -->
+<!-- HERO -->
 <div class="hero">
   <div class="hero-bg"></div>
   <div class="hero-vignette"></div>
@@ -302,71 +151,63 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
   </div>
 </div>
 
-<!-- ── SERVICE CARDS ── -->
-<div id="services" style="padding:80px 0 0">
+<!-- SERVICES -->
+<div id="services" class="cards-wrap">
   <div class="section" style="padding-bottom:32px">
-    <div class="section-ey">What do you need?</div>
-    <div class="section-title">PICK YOUR SERVICE</div>
-    <div class="section-sub">Select a category — a tailored form opens instantly below.</div>
+    <div class="ey">What do you need?</div>
+    <div class="sec-title">PICK YOUR SERVICE</div>
+    <div class="sec-sub">Select a category — a tailored form opens instantly below.</div>
   </div>
   <div class="cards">
 
-    <!-- NEW CAR -->
     <div class="card" data-svc="new" onclick="pick('new')">
       <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&q=80')"></div>
-      <div class="card-gradient"></div>
-      <div class="card-gradient-side"></div>
-      <div class="card-car-name">Lamborghini Urus</div>
+      <div class="card-grad"></div><div class="card-grad2"></div>
+      <div class="card-car">Lamborghini Urus</div>
       <div class="card-content">
-        <div class="card-tag"><span class="card-tag-dot"></span> New Purchase</div>
+        <div class="card-tag"><span class="tag-dot"></span>New Purchase</div>
         <div class="card-title">NEW CAR<br/>PURCHASE</div>
         <div class="card-desc">We handle the dealer, trim, and on-road pricing — you just walk in and sign.</div>
-        <div class="card-fee"><span class="card-fee-bar"></span> 2% of car value</div>
+        <div class="card-fee"><span class="fee-bar"></span>2% of car value</div>
         <button class="card-btn">Get Started →</button>
       </div>
     </div>
 
-    <!-- USED CAR -->
     <div class="card" data-svc="used" onclick="pick('used')">
       <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80')"></div>
-      <div class="card-gradient"></div>
-      <div class="card-gradient-side"></div>
-      <div class="card-car-name">Porsche 911</div>
+      <div class="card-grad"></div><div class="card-grad2"></div>
+      <div class="card-car">Porsche 911</div>
       <div class="card-content">
-        <div class="card-tag"><span class="card-tag-dot"></span> Pre-owned</div>
+        <div class="card-tag"><span class="tag-dot"></span>Pre-owned</div>
         <div class="card-title">USED CAR<br/>PURCHASE</div>
         <div class="card-desc">Share the OLX link — we verify history, inspect condition, and negotiate hard.</div>
-        <div class="card-fee"><span class="card-fee-bar"></span> 1% of car value</div>
+        <div class="card-fee"><span class="fee-bar"></span>1% of car value</div>
         <button class="card-btn">Get Started →</button>
       </div>
     </div>
 
-    <!-- INSURANCE -->
     <div class="card" data-svc="ins" onclick="pick('ins')">
       <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200&q=80')"></div>
-      <div class="card-gradient"></div>
-      <div class="card-gradient-side"></div>
-      <div class="card-car-name">BMW M3</div>
+      <div class="card-grad"></div><div class="card-grad2"></div>
+      <div class="card-car">BMW M3</div>
       <div class="card-content">
-        <div class="card-tag"><span class="card-tag-dot"></span> Protection</div>
+        <div class="card-tag"><span class="tag-dot"></span>Protection</div>
         <div class="card-title">INSURANCE &<br/>ACCESSORIES</div>
         <div class="card-desc">Upload your dealer quote — we flag every overcharge on insurance and add-ons.</div>
-        <div class="card-fee"><span class="card-fee-bar"></span> 0.5% of invoice</div>
+        <div class="card-fee"><span class="fee-bar"></span>0.5% of invoice</div>
         <button class="card-btn">Get Started →</button>
       </div>
     </div>
 
-    <!-- ADVICE -->
     <div class="card" data-svc="adv" onclick="pick('adv')">
       <div class="card-img" style="background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=1200&q=80')"></div>
-      <div class="card-gradient"></div>
-      <div class="card-gradient-side"></div>
-      <div class="card-car-name">Mercedes AMG</div>
+      <div class="card-grad"></div><div class="card-grad2"></div>
+      <div class="card-car">Mercedes AMG</div>
       <div class="card-content">
-        <div class="card-tag"><span class="card-tag-dot" style="animation-delay:.8s"></span> Free</div>
+        <div class="card-tag"><span class="tag-dot" style="animation-delay:.8s"></span>Free</div>
         <div class="card-title">GENERAL CAR<br/>ADVICE</div>
         <div class="card-desc">Not sure which car fits you? Get up to 5 expert questions answered — on us.</div>
-        <div class="card-fee" style="color:#3dba78"><span class="card-fee-bar" style="background:#3dba78"></span> Free · up to 5 queries</div>
+        <div class="card-fee" style="color:var(--green)"><span class="fee-bar" style="background:var(--green)"></span>Free · up to 5 queries</div>
         <button class="card-btn" style="background:#fff">Get Started →</button>
       </div>
     </div>
@@ -374,22 +215,22 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
   </div>
 </div>
 
-<!-- ── FORM ── -->
-<div class="form-section" id="formSection">
+<!-- FORM -->
+<div class="form-wrap" id="formWrap">
 <div class="form-box">
-  <div class="form-hd" id="formHd">
-    <div class="form-hd-bg" id="fHdBg"></div>
-    <div class="form-hd-overlay"></div>
-    <div class="form-hd-content">
-      <span class="form-hd-ico" id="fIco">🏭</span>
+  <div class="form-hd">
+    <div class="fhd-bg" id="fBg"></div>
+    <div class="fhd-ov"></div>
+    <div class="fhd-ct">
+      <span class="fhd-ico" id="fIco">🏭</span>
       <div>
-        <div class="form-hd-title" id="fTitle">New Car Purchase</div>
-        <div class="form-hd-sub" id="fSub">Fill in your details — we'll reach out within 24 hours.</div>
+        <div class="fhd-title" id="fTitle">New Car Purchase</div>
+        <div class="fhd-sub" id="fSub">Fill in your details — we'll reach out within 24 hours.</div>
       </div>
     </div>
   </div>
-
   <div class="form-body">
+
     <div class="sh">Your Details</div>
     <div class="frow">
       <div class="field" id="wf-name">
@@ -416,72 +257,40 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
     <div id="sec-new" style="display:none">
       <div class="sh">New Car Requirements</div>
       <div class="frow">
-        <div class="field" id="wf-oem">
-          <label>Brand / OEM <span class="req">*</span></label>
-          <select id="i-oem">
-            <option value="">Select brand</option>
-            <option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option>
-            <option>Mahindra</option><option>Honda</option><option>Toyota</option>
-            <option>Kia</option><option>MG</option><option>Volkswagen</option>
-            <option>Skoda</option><option>Jeep</option><option>Renault</option><option>Other</option>
-          </select>
-          <div class="err">Please select a brand</div>
-        </div>
-        <div class="field" id="wf-model">
-          <label>Model <span class="req">*</span></label>
+        <div class="field" id="wf-oem"><label>Brand / OEM <span class="req">*</span></label>
+          <select id="i-oem"><option value="">Select brand</option><option>Maruti Suzuki</option><option>Hyundai</option><option>Tata</option><option>Mahindra</option><option>Honda</option><option>Toyota</option><option>Kia</option><option>MG</option><option>Volkswagen</option><option>Skoda</option><option>Jeep</option><option>Renault</option><option>Other</option></select>
+          <div class="err">Please select a brand</div></div>
+        <div class="field" id="wf-model"><label>Model <span class="req">*</span></label>
           <input id="i-model" type="text" placeholder="e.g. Creta, Nexon, Swift"/>
-          <div class="err">Please enter the model</div>
-        </div>
+          <div class="err">Please enter the model</div></div>
       </div>
       <div class="frow">
-        <div class="field" id="wf-variant">
-          <label>Variant <span class="req">*</span></label>
+        <div class="field" id="wf-variant"><label>Variant <span class="req">*</span></label>
           <input id="i-variant" type="text" placeholder="e.g. SX, ZX+, Top"/>
-          <div class="err">Please enter the variant</div>
-        </div>
-        <div class="field" id="wf-color">
-          <label>Colour Preference <span class="req">*</span></label>
+          <div class="err">Please enter the variant</div></div>
+        <div class="field" id="wf-color"><label>Colour Preference <span class="req">*</span></label>
           <input id="i-color" type="text" placeholder="e.g. Starry Night, Pearl White"/>
-          <div class="err">Please enter colour preference</div>
-        </div>
+          <div class="err">Please enter colour preference</div></div>
       </div>
       <div class="frow">
-        <div class="field" id="wf-trans">
-          <label>Transmission <span class="req">*</span></label>
-          <select id="i-trans">
-            <option value="">Select</option>
-            <option>Manual</option><option>Automatic (AT)</option>
-            <option>AMT</option><option>DCT</option><option>CVT</option><option>iMT</option>
-          </select>
-          <div class="err">Please select transmission</div>
-        </div>
-        <div class="field" id="wf-fuel">
-          <label>Fuel Type <span class="req">*</span></label>
-          <select id="i-fuel">
-            <option value="">Select</option>
-            <option>Petrol</option><option>Diesel</option>
-            <option>CNG</option><option>Electric</option><option>Hybrid</option>
-          </select>
-          <div class="err">Please select fuel type</div>
-        </div>
+        <div class="field" id="wf-trans"><label>Transmission <span class="req">*</span></label>
+          <select id="i-trans"><option value="">Select</option><option>Manual</option><option>Automatic (AT)</option><option>AMT</option><option>DCT</option><option>CVT</option><option>iMT</option></select>
+          <div class="err">Please select transmission</div></div>
+        <div class="field" id="wf-fuel"><label>Fuel Type <span class="req">*</span></label>
+          <select id="i-fuel"><option value="">Select</option><option>Petrol</option><option>Diesel</option><option>CNG</option><option>Electric</option><option>Hybrid</option></select>
+          <div class="err">Please select fuel type</div></div>
       </div>
       <div class="frow">
-        <div class="field" id="wf-regcity">
-          <label>City of Registration <span class="req">*</span></label>
+        <div class="field" id="wf-regcity"><label>City of Registration <span class="req">*</span></label>
           <input id="i-regcity" type="text" placeholder="e.g. Bengaluru"/>
-          <div class="err">Please enter the city</div>
-        </div>
-        <div class="field" id="wf-carval">
-          <label>Approx. Car Value (₹) <span class="req">*</span></label>
+          <div class="err">Please enter the city</div></div>
+        <div class="field" id="wf-carval"><label>Approx. Car Value (₹) <span class="req">*</span></label>
           <input id="i-carval" type="number" placeholder="e.g. 1500000" oninput="calcFee()"/>
-          <div class="err">Please enter car value</div>
-        </div>
+          <div class="err">Please enter car value</div></div>
       </div>
       <div class="frow one" style="margin-bottom:0">
-        <div class="field">
-          <label>Additional Notes</label>
-          <textarea id="i-new-note" placeholder="e.g. need sunroof, comparing with Seltos, want delivery in 30 days…"></textarea>
-        </div>
+        <div class="field"><label>Additional Notes</label>
+          <textarea id="i-new-note" placeholder="e.g. need sunroof, comparing with Seltos, want delivery in 30 days…"></textarea></div>
       </div>
     </div>
 
@@ -489,30 +298,22 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
     <div id="sec-used" style="display:none">
       <div class="sh">Used Car Details</div>
       <div class="frow one">
-        <div class="field" id="wf-olx">
-          <label>Car Listing URL <span class="req">*</span></label>
+        <div class="field" id="wf-olx"><label>Car Listing URL <span class="req">*</span></label>
           <input id="i-olx" type="url" placeholder="https://www.olx.in/item/…"/>
           <div class="err">Please paste the listing link</div>
-          <div class="hint">Paste the OLX, CarDekho, or Cars24 link for the car you want us to negotiate</div>
-        </div>
+          <div class="hint">OLX, CarDekho, or Cars24 link for the car you want us to negotiate</div></div>
       </div>
       <div class="frow">
-        <div class="field" id="wf-used-city">
-          <label>Your City <span class="req">*</span></label>
+        <div class="field" id="wf-used-city"><label>Your City <span class="req">*</span></label>
           <input id="i-used-city" type="text" placeholder="e.g. Hyderabad"/>
-          <div class="err">Please enter your city</div>
-        </div>
-        <div class="field" id="wf-used-val">
-          <label>Seller's Asking Price (₹) <span class="req">*</span></label>
+          <div class="err">Please enter your city</div></div>
+        <div class="field" id="wf-used-val"><label>Seller's Asking Price (₹) <span class="req">*</span></label>
           <input id="i-used-val" type="number" placeholder="e.g. 500000" oninput="calcFee()"/>
-          <div class="err">Please enter the asking price</div>
-        </div>
+          <div class="err">Please enter the asking price</div></div>
       </div>
       <div class="frow one" style="margin-bottom:0">
-        <div class="field">
-          <label>Concerns About This Deal</label>
-          <textarea id="i-used-note" placeholder="e.g. seller wants 3.8L, seems high; worried about accident history…"></textarea>
-        </div>
+        <div class="field"><label>Concerns About This Deal</label>
+          <textarea id="i-used-note" placeholder="e.g. seller wants 3.8L, seems high; worried about accident history…"></textarea></div>
       </div>
     </div>
 
@@ -520,41 +321,28 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
     <div id="sec-ins" style="display:none">
       <div class="sh">Invoice / Quotation Details</div>
       <div class="frow">
-        <div class="field" id="wf-ins-brand">
-          <label>Car Brand <span class="req">*</span></label>
+        <div class="field" id="wf-ins-brand"><label>Car Brand <span class="req">*</span></label>
           <input id="i-ins-brand" type="text" placeholder="e.g. Tata, Hyundai"/>
-          <div class="err">Please enter the brand</div>
-        </div>
-        <div class="field" id="wf-ins-model">
-          <label>Model & Variant <span class="req">*</span></label>
+          <div class="err">Please enter the brand</div></div>
+        <div class="field" id="wf-ins-model"><label>Model & Variant <span class="req">*</span></label>
           <input id="i-ins-model" type="text" placeholder="e.g. Punch Accomplished S"/>
-          <div class="err">Please enter model & variant</div>
-        </div>
+          <div class="err">Please enter model & variant</div></div>
       </div>
       <div class="frow">
-        <div class="field" id="wf-ins-val">
-          <label>Ex-showroom / Invoice Value (₹) <span class="req">*</span></label>
+        <div class="field" id="wf-ins-val"><label>Invoice Value (₹) <span class="req">*</span></label>
           <input id="i-ins-val" type="number" placeholder="e.g. 1000000" oninput="calcFee()"/>
-          <div class="err">Please enter invoice value</div>
-        </div>
-        <div class="field">
-          <label>Dealer's Insurance Quote (₹)</label>
-          <input id="i-ins-quoted" type="number" placeholder="e.g. 48000"/>
-        </div>
+          <div class="err">Please enter invoice value</div></div>
+        <div class="field"><label>Dealer's Insurance Quote (₹)</label>
+          <input id="i-ins-quoted" type="number" placeholder="e.g. 48000"/></div>
       </div>
       <div class="frow one">
-        <div class="field" id="wf-ins-file">
-          <label>Upload Quotation / Invoice <span class="req">*</span></label>
+        <div class="field"><label>Quotation / Invoice (optional — share via WhatsApp after)</label>
           <input id="i-ins-file" type="file" accept=".pdf,.jpg,.jpeg,.png" style="padding:10px 0;border:none;background:transparent;color:#777"/>
-          <div class="err">Please upload your quotation</div>
-          <div class="hint">PDF, JPG or PNG — dealer proforma or OEM pricelist</div>
-        </div>
+          <div class="hint">You can also WhatsApp the file to us after submitting</div></div>
       </div>
       <div class="frow one" style="margin-bottom:0">
-        <div class="field">
-          <label>Accessories Being Pushed by Dealer</label>
-          <textarea id="i-ins-note" placeholder="e.g. 3M wrap ₹18k, reverse camera ₹6k, extended warranty ₹22k…"></textarea>
-        </div>
+        <div class="field"><label>Accessories Being Pushed by Dealer</label>
+          <textarea id="i-ins-note" placeholder="e.g. 3M wrap ₹18k, reverse camera ₹6k, extended warranty ₹22k…"></textarea></div>
       </div>
     </div>
 
@@ -562,51 +350,46 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
     <div id="sec-adv" style="display:none">
       <div class="sh">Your Questions</div>
       <div class="frow">
-        <div class="field">
-          <label>Budget Range</label>
-          <input id="i-adv-budget" type="text" placeholder="e.g. ₹8–14 lakhs"/>
-        </div>
-        <div class="field">
-          <label>City / Market</label>
-          <input id="i-adv-city" type="text" placeholder="e.g. Chennai"/>
-        </div>
+        <div class="field"><label>Budget Range</label>
+          <input id="i-adv-budget" type="text" placeholder="e.g. ₹8–14 lakhs"/></div>
+        <div class="field"><label>City / Market</label>
+          <input id="i-adv-city" type="text" placeholder="e.g. Chennai"/></div>
       </div>
       <div class="frow one" style="margin-bottom:0">
-        <div class="field" id="wf-adv-q">
-          <label>Your Questions (up to 5) <span class="req">*</span></label>
+        <div class="field" id="wf-adv-q"><label>Your Questions (up to 5) <span class="req">*</span></label>
           <textarea id="i-adv-q" style="min-height:130px" placeholder="1. Should I pick Nexon over Punch for highway driving?&#10;2. Is CNG worth it in Pune?&#10;3. How to check for flood damage in a used car?"></textarea>
           <div class="err">Please write at least one question</div>
-          <div class="hint">List all questions here — up to 5 included, free of charge</div>
-        </div>
+          <div class="hint">List all your questions here — up to 5 included, free of charge</div></div>
       </div>
     </div>
 
     <div class="divider"></div>
 
     <!-- FEE -->
-    <div class="fee-bar" id="feeBar">
-      <div class="fee-bar-left">
-        <div class="lbl" id="feeLbl">Consultancy Fee</div>
-        <div class="note" id="feeNote">Enter car value above to calculate</div>
+    <div class="fee-calc">
+      <div>
+        <div class="fee-lbl" id="feeLbl">Consultancy Fee</div>
+        <div class="fee-note" id="feeNote">Enter car value above to calculate</div>
       </div>
-      <div class="fee-bar-val" id="feeVal">—</div>
+      <div class="fee-val" id="feeVal">—</div>
     </div>
 
     <button class="btn-pay" id="btnPay" onclick="startPayment()">Pay & Submit Request →</button>
     <div class="pay-note">Secured by Razorpay · Your data is never shared</div>
+
   </div>
 </div>
 </div>
 
-<!-- ── SUCCESS ── -->
-<div class="success-section" id="successSection">
+<!-- SUCCESS -->
+<div class="success-wrap" id="successWrap">
   <div class="success-box">
     <span class="s-ico">🏁</span>
     <h2>YOU'RE IN.</h2>
-    <p>Payment confirmed. Your consultant will call within 24 hours.</p>
-    <div class="ref" id="sRef">DCC-XXXXXX</div>
-    <p style="margin-bottom:14px;font-size:13px">Your Telegram group is ready — tap to join.</p>
-    <a id="tgLink" href="#" target="_blank" class="tg-btn">
+    <p>Payment confirmed. Your consultant will call you within 24 hours.</p>
+    <div class="sref" id="sRef">DCC-XXXXXX</div>
+    <p style="font-size:13px;margin-bottom:4px">Your Telegram group is being set up — you'll receive an invite link shortly.</p>
+    <a id="tgLink" href="#" target="_blank" class="tg-btn" style="display:none">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
       Join Your Telegram Group
     </a>
@@ -618,12 +401,13 @@ footer{text-align:center;padding:28px;font-size:11px;color:#2a2a2a;border-top:1p
 <footer>© 2025 DEALCRACAR &nbsp;·&nbsp; CAR CONSULTANCY · INDIA</footer>
 
 <script>
-const CONFIG = {
-  RAZORPAY_KEY: 'rzp_test_XXXXXXXXXXXXXXXX',
-  BACKEND_URL:  'http://localhost:3000',
-};
-const RATES  = { new:0.02, used:0.01, ins:0.005, adv:0 };
-const IMGS   = {
+// ── CONFIG — update these two lines ─────────────────────────────────────────
+const RAZORPAY_KEY  = 'rzp_test_XXXXXXXXXXXXXXXX';           // your Razorpay key_id
+const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxC73HRdoUuM9_4OKnOfOVNDvvdhF4f_It7JVmIn59IwmqZiSPF8Ud3Qo7LvLkLOD7Yfw/exec'; // your deployed Apps Script URL
+// ─────────────────────────────────────────────────────────────────────────────
+
+const RATES = { new:0.02, used:0.01, ins:0.005, adv:0 };
+const IMGS  = {
   new:  'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1200&q=80',
   used: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?w=1200&q=80',
   ins:  'https://images.unsplash.com/photo-1555215695-3004980ad54e?w=1200&q=80',
@@ -640,37 +424,32 @@ let svc = null;
 
 function pick(s) {
   svc = s;
-  document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', c.dataset.svc===s));
-  ['new','used','ins','adv'].forEach(k => document.getElementById('sec-'+k).style.display = k===s ? 'block' : 'none');
-
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('active', c.dataset.svc === s));
+  ['new','used','ins','adv'].forEach(k => document.getElementById('sec-'+k).style.display = k===s?'block':'none');
   const m = META[s];
   document.getElementById('fIco').textContent   = m.ico;
   document.getElementById('fTitle').textContent = m.title;
   document.getElementById('fSub').textContent   = m.sub;
-  document.getElementById('fHdBg').style.backgroundImage = `url('${IMGS[s]}')`;
-
+  document.getElementById('fBg').style.backgroundImage = `url('${IMGS[s]}')`;
   calcFee(); clearBad();
-
-  const fs = document.getElementById('formSection');
-  fs.classList.add('show');
-  setTimeout(() => fs.scrollIntoView({ behavior:'smooth', block:'start' }), 100);
+  const fw = document.getElementById('formWrap');
+  fw.classList.add('show');
+  setTimeout(() => fw.scrollIntoView({ behavior:'smooth', block:'start' }), 100);
 }
 
 function calcFee() {
   if (!svc) return;
-  const vm = { new:'i-carval', used:'i-used-val', ins:'i-ins-val' };
-  const raw = svc==='adv' ? 0 : parseFloat(document.getElementById(vm[svc])?.value||0)||0;
+  const vm  = { new:'i-carval', used:'i-used-val', ins:'i-ins-val' };
+  const raw = svc==='adv' ? 0 : (parseFloat(document.getElementById(vm[svc])?.value)||0);
   const fee = Math.round(raw * RATES[svc]);
   const btn = document.getElementById('btnPay');
-
   if (svc==='adv') {
     document.getElementById('feeVal').textContent  = '₹0';
     document.getElementById('feeLbl').textContent  = 'Consultancy Fee';
     document.getElementById('feeNote').textContent = 'Free of charge — up to 5 queries';
-    btn.textContent = 'Submit Request (Free) →';
-    return;
+    btn.textContent = 'Submit Request (Free) →'; return;
   }
-  document.getElementById('feeLbl').textContent  = `${(RATES[svc]*100)}% Consultancy Fee`;
+  document.getElementById('feeLbl').textContent = `${RATES[svc]*100}% Consultancy Fee`;
   if (raw > 0) {
     document.getElementById('feeVal').textContent  = '₹' + fee.toLocaleString('en-IN');
     document.getElementById('feeNote').textContent = `Paid before we begin · based on ₹${raw.toLocaleString('en-IN')}`;
@@ -682,101 +461,121 @@ function calcFee() {
   }
 }
 
-function setV(fid, iid, isFile) {
-  const el  = document.getElementById(fid);
-  const inp = document.getElementById(iid);
-  const ok  = isFile ? (inp.files&&inp.files.length>0) : inp.value.trim().length>0;
+function setV(fid, iid) {
+  const el = document.getElementById(fid), inp = document.getElementById(iid);
+  const ok = inp.value.trim().length > 0;
   el.classList.toggle('bad', !ok); return ok;
 }
-function clearBad() { document.querySelectorAll('.field.bad').forEach(f=>f.classList.remove('bad')); }
+function clearBad() { document.querySelectorAll('.field.bad').forEach(f => f.classList.remove('bad')); }
 
 function validate() {
   let ok = true;
   const name  = document.getElementById('i-name').value.trim();
   const phone = document.getElementById('i-phone').value.replace(/\s/g,'');
-  document.getElementById('wf-name').classList.toggle('bad',  name.length<2);  if(name.length<2)  ok=false;
-  document.getElementById('wf-phone').classList.toggle('bad', !/^[6-9]\d{9}$/.test(phone)); if(!/^[6-9]\d{9}$/.test(phone)) ok=false;
+  document.getElementById('wf-name').classList.toggle('bad',  name.length < 2);  if (name.length < 2)  ok = false;
+  document.getElementById('wf-phone').classList.toggle('bad', !/^[6-9]\d{9}$/.test(phone)); if (!/^[6-9]\d{9}$/.test(phone)) ok = false;
   const checks = {
     new:  [['wf-oem','i-oem'],['wf-model','i-model'],['wf-variant','i-variant'],['wf-color','i-color'],['wf-trans','i-trans'],['wf-fuel','i-fuel'],['wf-regcity','i-regcity'],['wf-carval','i-carval']],
     used: [['wf-olx','i-olx'],['wf-used-city','i-used-city'],['wf-used-val','i-used-val']],
-    ins:  [['wf-ins-brand','i-ins-brand'],['wf-ins-model','i-ins-model'],['wf-ins-val','i-ins-val'],['wf-ins-file','i-ins-file',true]],
+    ins:  [['wf-ins-brand','i-ins-brand'],['wf-ins-model','i-ins-model'],['wf-ins-val','i-ins-val']],
     adv:  [['wf-adv-q','i-adv-q']],
   };
-  (checks[svc]||[]).forEach(([f,i,isFile])=>{ if(!setV(f,i,isFile)) ok=false; });
+  (checks[svc]||[]).forEach(([f,i]) => { if (!setV(f,i)) ok = false; });
   return ok;
 }
 
-function collectData() {
+function collectFormData() {
   const vm = { new:'i-carval', used:'i-used-val', ins:'i-ins-val' };
-  const raw = svc==='adv' ? 0 : parseFloat(document.getElementById(vm[svc])?.value||0)||0;
+  const raw = svc==='adv' ? 0 : (parseFloat(document.getElementById(vm[svc])?.value)||0);
   const base = {
-    service:svc, name:document.getElementById('i-name').value.trim(),
-    phone:document.getElementById('i-phone').value.trim(),
-    email:document.getElementById('i-email').value.trim(),
-    feeAmount: Math.round(raw*RATES[svc]),
+    service: svc,
+    name:    document.getElementById('i-name').value.trim(),
+    phone:   document.getElementById('i-phone').value.trim(),
+    email:   document.getElementById('i-email').value.trim(),
+    feeAmount: Math.round(raw * RATES[svc]),
   };
-  if(svc==='new')  return {...base, oem:document.getElementById('i-oem').value, model:document.getElementById('i-model').value, variant:document.getElementById('i-variant').value, color:document.getElementById('i-color').value, transmission:document.getElementById('i-trans').value, fuel:document.getElementById('i-fuel').value, registrationCity:document.getElementById('i-regcity').value, carValue:raw, notes:document.getElementById('i-new-note').value};
-  if(svc==='used') return {...base, listingUrl:document.getElementById('i-olx').value, city:document.getElementById('i-used-city').value, askingPrice:raw, notes:document.getElementById('i-used-note').value};
-  if(svc==='ins')  return {...base, brand:document.getElementById('i-ins-brand').value, model:document.getElementById('i-ins-model').value, invoiceValue:raw, dealerInsuranceQuote:document.getElementById('i-ins-quoted').value, accessories:document.getElementById('i-ins-note').value};
-  if(svc==='adv')  return {...base, budget:document.getElementById('i-adv-budget').value, city:document.getElementById('i-adv-city').value, questions:document.getElementById('i-adv-q').value};
+  if (svc==='new')  return {...base, oem:document.getElementById('i-oem').value, model:document.getElementById('i-model').value, variant:document.getElementById('i-variant').value, color:document.getElementById('i-color').value, transmission:document.getElementById('i-trans').value, fuel:document.getElementById('i-fuel').value, registrationCity:document.getElementById('i-regcity').value, carValue:raw, notes:document.getElementById('i-new-note').value};
+  if (svc==='used') return {...base, listingUrl:document.getElementById('i-olx').value, city:document.getElementById('i-used-city').value, askingPrice:raw, notes:document.getElementById('i-used-note').value};
+  if (svc==='ins')  return {...base, brand:document.getElementById('i-ins-brand').value, model:document.getElementById('i-ins-model').value, invoiceValue:raw, dealerInsuranceQuote:document.getElementById('i-ins-quoted').value, accessories:document.getElementById('i-ins-note').value};
+  if (svc==='adv')  return {...base, budget:document.getElementById('i-adv-budget').value, city:document.getElementById('i-adv-city').value, questions:document.getElementById('i-adv-q').value};
+}
+
+async function callScript(payload) {
+  const res  = await fetch(APPS_SCRIPT_URL, {
+    method:  'POST',
+    headers: { 'Content-Type': 'text/plain' },  // Apps Script needs text/plain to avoid CORS preflight
+    body:    JSON.stringify(payload),
+  });
+  return res.json();
 }
 
 async function startPayment() {
-  if(!validate()) { document.querySelector('.field.bad')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
-  const data = collectData();
-  if(svc==='adv'||data.feeAmount===0) { await submitToBackend(data,null); return; }
+  if (!validate()) { document.querySelector('.field.bad')?.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  const formData = collectFormData();
+
+  if (svc === 'adv' || formData.feeAmount === 0) {
+    await finalSubmit(formData, null); return;
+  }
+
+  // 1. Get Razorpay order from Apps Script
   let order;
   try {
-    const res = await fetch(`${CONFIG.BACKEND_URL}/create-order`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:data.feeAmount})});
-    order = await res.json();
-  } catch(e) { toast('Cannot reach payment server. Is the backend running?'); return; }
+    order = await callScript({ action:'createOrder', amount: formData.feeAmount });
+    if (order.error) throw new Error(order.error);
+  } catch(e) { toast('Payment setup failed: ' + e.message); return; }
+
+  // 2. Open Razorpay checkout
   const rzp = new Razorpay({
-    key:CONFIG.RAZORPAY_KEY, amount:order.amount, currency:'INR', order_id:order.id,
-    name:'DealCraCar', description:`${META[svc].title} Consultancy`,
-    prefill:{name:data.name,contact:data.phone,email:data.email},
-    theme:{color:'#c9922a'},
-    handler: async (resp) => await submitToBackend(data,resp),
+    key:         RAZORPAY_KEY,
+    amount:      order.amount,
+    currency:    'INR',
+    order_id:    order.id,
+    name:        'DealCraCar',
+    description: META[svc].title,
+    prefill:     { name: formData.name, contact: formData.phone, email: formData.email },
+    theme:       { color: '#c9922a' },
+    handler: async (resp) => {
+      await finalSubmit(formData, resp.razorpay_payment_id);
+    },
   });
   rzp.open();
 }
 
-async function submitToBackend(data, payResp) {
+async function finalSubmit(formData, paymentId) {
   const btn = document.getElementById('btnPay');
-  btn.disabled=true; btn.textContent='Submitting…';
-  const body = new FormData();
-  body.append('data', JSON.stringify({...data,payment:payResp}));
-  if(svc==='ins') { const f=document.getElementById('i-ins-file').files[0]; if(f) body.append('quotation',f); }
+  btn.disabled = true; btn.textContent = 'Submitting…';
   try {
-    const res  = await fetch(`${CONFIG.BACKEND_URL}/submit`,{method:'POST',body});
-    const json = await res.json();
-    document.getElementById('sRef').textContent = json.ref;
+    const res = await callScript({ action:'submit', formData, paymentId });
+    if (res.error) throw new Error(res.error);
+
+    document.getElementById('sRef').textContent = res.ref;
     const tg = document.getElementById('tgLink');
-    tg.href = json.telegramInvite || '#';
-    tg.style.display = json.telegramInvite ? 'inline-flex' : 'none';
-    document.getElementById('formSection').classList.remove('show');
-    document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
-    const ss = document.getElementById('successSection');
-    ss.classList.add('show');
-    setTimeout(()=>ss.scrollIntoView({behavior:'smooth',block:'center'}),80);
+    if (res.telegramInvite) { tg.href = res.telegramInvite; tg.style.display = 'inline-flex'; }
+
+    document.getElementById('formWrap').classList.remove('show');
+    document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+    const sw = document.getElementById('successWrap');
+    sw.classList.add('show');
+    setTimeout(() => sw.scrollIntoView({behavior:'smooth',block:'center'}), 80);
   } catch(e) {
-    toast('Submission failed. Please try again.');
-    btn.disabled=false; calcFee();
+    toast('Submission failed — please try again.');
+    btn.disabled = false; calcFee();
   }
 }
 
 function resetAll() {
-  document.querySelectorAll('input,select,textarea').forEach(el=>{ if(el.type!=='file') el.value=''; });
-  document.querySelectorAll('.field.bad').forEach(f=>f.classList.remove('bad'));
-  document.getElementById('successSection').classList.remove('show');
-  document.getElementById('formSection').classList.remove('show');
-  document.querySelectorAll('.card').forEach(c=>c.classList.remove('active'));
-  svc=null; window.scrollTo({top:0,behavior:'smooth'});
+  document.querySelectorAll('input,select,textarea').forEach(el => { if (el.type!=='file') el.value=''; });
+  document.querySelectorAll('.field.bad').forEach(f => f.classList.remove('bad'));
+  document.getElementById('successWrap').classList.remove('show');
+  document.getElementById('formWrap').classList.remove('show');
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+  svc = null; window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function toast(msg) {
-  const t=document.getElementById('toast');
-  t.textContent=msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'),3500);
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
 }
 </script>
 </body>
